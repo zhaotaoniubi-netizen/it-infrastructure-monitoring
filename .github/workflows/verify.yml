@@ -1,0 +1,29 @@
+name: Verify Beacon
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tests and local drill
+        run: |
+          python -m unittest discover -s tests -v
+          python tools/smoke.py
+      - name: Validate and start the isolated stack
+        run: |
+          python tools/configure.py
+          docker compose config --quiet
+          docker compose run --rm --no-deps --entrypoint promtool prometheus check config /etc/prometheus/prometheus.yml
+          docker compose up -d --build --wait --wait-timeout 180
+      - name: Verify all five services
+        run: python tools/smoke.py --stack
+      - name: Clean up runner
+        if: always()
+        run: if test -f .env; then docker compose down; fi

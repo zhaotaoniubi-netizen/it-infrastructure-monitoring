@@ -1,0 +1,3 @@
+*.cmd text eol=crlf
+deploy/serviceflow/upstream/** linguist-vendored
+docs/Beacon_Demo.html linguist-generated

@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: Beacon
+    type: file
+    allowUiUpdates: false
+    options:
+      path: /var/lib/grafana/boards

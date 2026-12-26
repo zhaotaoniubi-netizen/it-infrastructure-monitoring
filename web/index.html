@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Beacon · Infrastructure monitoring</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+ <div class="brand"><svg viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#77e7d2"/><path d="M6 20h7l4-11 5 20 4-11h6" fill="none" stroke="#113449" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Beacon</div>
+ <div class="crumb" data-t="infra"></div><div class="flex"></div>
+ <span id="mode" class="dot"></span><span id="clock" class="mono"></span>
+ <button class="lang" id="lang">English</button>
+</div></header>
+<main class="wrap">
+ <section class="head">
+  <div><h1 data-t="overview"></h1><p id="subtitle"></p></div>
+  <div class="headmeta"><span id="db"></span><span class="divider"></span><span id="ticketmode"></span></div>
+ </section>
+ <div id="error" role="alert" hidden></div>
+ <div id="playback" class="box" hidden>
+  <button class="primary" id="play"></button><span id="story"></span>
+  <input type="range" id="seek" min="0" value="0" step="1" aria-label="Replay timeline">
+  <span id="timecode" class="mono"></span>
+ </div>
+ <section class="box stats" id="stats"></section>
+ <div class="grid">
+  <section class="box pane graph">
+   <div class="row"><h2 data-t="latency"></h2><span class="muted" id="chartlabel"></span></div>
+   <div id="legend"></div>
+   <div id="plot"><svg id="chart" role="img" aria-label="HTTP probe latency in milliseconds"></svg><div id="tip" hidden></div></div>
+  </section>
+  <section class="box pane drill">
+   <div class="row"><h2 id="drilltitle"></h2><span class="badge" id="env"></span></div>
+   <div id="controls">
+    <select id="target" aria-label="Simulation target"></select>
+    <div class="actions"><button id="drill" class="primary"></button><button id="manual" class="secondary"></button></div>
+   </div>
+   <div id="replayinfo"></div><div id="steps"></div>
+   <div id="controlnote" class="muted"></div>
+  </section>
+  <section class="box pane servers">
+   <div class="row"><h2 data-t="services"></h2><span class="muted" id="window"></span></div>
+   <div id="services"></div>
+  </section>
+  <section class="box pane usage">
+   <div class="row"><h2 data-t="host"></h2><span id="hostlabel" class="muted"></span></div>
+   <div id="resources"></div>
+  </section>
+ </div>
+ <section class="box incidents">
+  <div class="row"><h2 data-t="history"></h2><div class="tabs"><button class="chosen" id="all" data-t="all"></button><button id="open" data-t="active"></button></div></div>
+  <div class="scroll"><table><thead id="columns"></thead><tbody id="tickets"></tbody></table></div>
+  <p id="empty"></p>
+ </section>
+ <footer><span>Beacon &nbsp; / &nbsp; IT Infrastructure Monitoring &amp; Automated Incident Management System</span><a href="/metrics" target="_blank" id="metrics" rel="noopener">Prometheus metrics ↗</a></footer>
+</main>
+<dialog id="detail"><div class="row"><h2 data-t="trace"></h2><button class="secondary" id="close" aria-label="Close">✕</button></div><div id="contents"></div></dialog>
+<noscript>Enable JavaScript to view this dashboard.</noscript>
+<script src="/app.js"></script>
+</body></html>

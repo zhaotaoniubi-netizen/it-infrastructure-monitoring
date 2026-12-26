@@ -1,0 +1,30 @@
+groups:
+  - name: beacon
+    rules:
+      - alert: MonitorUnavailable
+        expr: up{job="beacon"} == 0
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Prometheus cannot scrape the Beacon monitor"
+      - alert: ConfirmedOutage
+        expr: beacon_incident_open == 1
+        labels:
+          severity: high
+        annotations:
+          summary: "Confirmed incident on {{ $labels.service }}"
+      - alert: ProbeStale
+        expr: (time() - beacon_last_probe_timestamp_seconds) > (3 * scalar(beacon_check_interval_seconds) + 1)
+        for: 4s
+        labels:
+          severity: high
+        annotations:
+          summary: "No recent result for {{ $labels.service }}"
+      - alert: TicketBacklog
+        expr: beacon_delivery_pending > 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "At least one ServiceFlow update is pending"
